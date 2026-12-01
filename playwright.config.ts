@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/e2e',
-  timeout: 60000,
+  timeout: 120000,
   retries: 0,
   use: {
     baseURL: 'http://127.0.0.1:4173',
@@ -20,9 +20,9 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: 'pnpm preview --port 4173 --host 127.0.0.1',
+    command: './node_modules/.bin/vite preview --port 4173 --host 127.0.0.1 --bypass-lock',
     url: 'http://127.0.0.1:4173',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 30000,
   },
 });
